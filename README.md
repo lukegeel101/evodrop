@@ -3,7 +3,9 @@
 <p align="center"><strong>Print any photo on your Instax Mini Evo.</strong></p>
 <p align="center"><a href="https://lukegeel101.github.io/evodrop/"><img src="https://img.shields.io/badge/Open_EvoDrop-ffd25e?style=for-the-badge" alt="Open EvoDrop"></a></p>
 
-![EvoDrop with three photos ready to save to the SD card](docs/screenshot.png)
+[![Walkthrough: open the SD card, choose photos, adjust them, save, and print](docs/demo.gif)](https://lukegeel101.github.io/evodrop/docs/demo.mp4)
+
+<p align="center"><a href="https://lukegeel101.github.io/evodrop/docs/demo.mp4">Watch the full-size video</a> (49 seconds, captions, no sound). The file windows are recreated and may look a little different on your computer.</p>
 
 The Mini Evo ignores photos it didn't take, even when you copy them to its SD card.
 EvoDrop converts your photos so the camera shows them and prints them like its own.
@@ -18,6 +20,7 @@ EvoDrop converts your photos so the camera shows them and prints them like its o
 1. Put the camera's SD card in your computer and open **[EvoDrop](https://lukegeel101.github.io/evodrop/)**.
 2. Click **Open SD card** and pick the card, or drag its icon onto the page.
    On a Mac the card is in the left sidebar under **Locations**, often called **Untitled**. On Windows it's under **This PC**.
+   Choose the card, not your photos: photos look grayed out in that window.
 3. Drop in your photos, adjust the crop if you like, and click **Save**.
 4. Eject the card, put it back in the camera, and print from playback.
 

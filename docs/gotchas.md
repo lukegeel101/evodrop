@@ -22,3 +22,9 @@ To remove them, run `dot_clean -m` on the card's `DCIM` folder.
 The browser opens its folder picker in Documents or the last folder used, and a web page can't point it at an SD card.
 On a Mac the card's icon shows on the desktop, but the card is not inside the Desktop folder, so people looked there and didn't find it.
 The page now says to look in the sidebar under Locations, and accepts the card's icon dragged onto it.
+
+## Photos look grayed out in the first window
+
+Step 1 opens a folder picker, which grays out every file.
+People expected to choose their photos there.
+The page now says to choose the card first and add photos in the next step.
