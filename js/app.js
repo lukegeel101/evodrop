@@ -11,7 +11,7 @@ const plural = (n) => `${n} photo${n === 1 ? '' : 's'}`;
 /* ---------- 1. Camera ---------- */
 
 if (!canOpenCard) {
-  $('open-card').hidden = $('where').hidden = true;
+  $('open-card').hidden = $('where').hidden = $('gray').hidden = true;
   $('pick-reference').classList.add('primary');
   $('camera-help').textContent = 'Choose the newest photo your camera took, from the DCIM folder on its SD card.';
   $('reference-hint').textContent = 'EvoDrop copies its format, so your camera recognizes the result. In Chrome or Edge on a computer, you can open the SD card directly instead.';
