@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EvoDrop - print any photo on your Instax Mini Evo</title>
+<meta name="description" content="Put any photo on your Instax Mini Evo's SD card and print it from the camera. Free, and your photos never leave your computer.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+<meta property="og:title" content="EvoDrop - print any photo on your Instax Mini Evo">
+<meta property="og:description" content="Free, open source, and your photos never leave your computer.">
+<meta property="og:image" content="https://lukegeel101.github.io/evodrop/docs/screenshot.png">
+<meta name="theme-color" content="#dfe5e8">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./"><img src="icon.svg" alt="" width="30" height="30">EvoDrop</a>
+  <a href="https://github.com/lukegeel101/evodrop">GitHub</a>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Print any photo on your Instax Mini Evo</h1>
+    <p>The camera ignores photos it didn't take. EvoDrop converts yours so they show up on the camera, ready to print.</p>
+    <p class="private">Your photos stay on this device. Nothing is uploaded.</p>
+  </section>
+
+  <section class="camera" aria-label="Converter">
+    <div class="plate"><span class="lens" aria-hidden="true"></span><span id="status" role="status">Start with your camera's SD card</span></div>
+
+    <div class="screen" id="screen">
+      <div class="step" id="step-camera">
+        <h2>1. Connect your camera</h2>
+        <p id="camera-help">Put the camera's SD card in this computer, then open the card.</p>
+        <div class="buttons">
+          <button class="primary" id="open-card" type="button">Open SD card</button>
+          <button id="pick-reference" type="button">Choose a photo from the card</button>
+        </div>
+        <p class="hint" id="reference-hint">No card access here? Choose the newest photo your camera took. EvoDrop copies its format, so your camera recognizes the result.</p>
+      </div>
+
+      <div class="step" id="step-photos" hidden>
+        <p class="connected"><span id="camera-name"></span> <button class="link" id="change-camera" type="button">Change</button></p>
+        <h2>2. Drop your photos here</h2>
+        <p>JPEG, HEIC, PNG or WebP, as many as you like.</p>
+        <button class="primary" id="pick-photos" type="button">Choose photos</button>
+      </div>
+    </div>
+    <div class="slot" aria-hidden="true"></div>
+  </section>
+
+  <ul class="prints" id="prints" aria-label="Your photos"></ul>
+
+  <section class="save" id="save" hidden>
+    <div>
+      <h2 id="save-title">3. Save</h2>
+      <p id="save-help"></p>
+      <label id="number-row" hidden>First photo number
+        <span class="number">DSCF<input id="first-number" type="number" min="1" max="9999" inputmode="numeric"></span>
+      </label>
+      <p id="save-status" aria-hidden="true"></p>
+    </div>
+    <button class="primary" id="save-button" type="button">Save</button>
+  </section>
+
+  <section class="done" id="done" tabindex="-1" hidden>
+    <h2 id="done-title"></h2>
+    <ol id="done-steps"></ol>
+    <button id="again" type="button">Convert more photos</button>
+  </section>
+
+  <section class="faq">
+    <h2>Good to know</h2>
+    <details><summary>Which cameras does it work with?</summary><p>It's tested on the original Instax Mini Evo (model FI019, firmware 1.09). Other Instax hybrid cameras may work, but nobody has confirmed it yet. If you try one, please <a href="https://github.com/lukegeel101/evodrop/issues">tell us how it went</a>.</p></details>
+    <details><summary>Does it change the photos already on my card?</summary><p>No. EvoDrop only adds new files, and it stops if a file with the same name already exists.</p></details>
+    <details><summary>Why does it need a photo from my camera?</summary><p>Each camera writes its own details into its photos. EvoDrop reads one so it can write yours in the same format. Everything happens in your browser.</p></details>
+    <details><summary>Why not just use the Instax app?</summary><p>The app is a good choice if it works for you. Fujifilm lists app prints at 800 x 600 dots, and prints from the camera at up to 1600 x 600.</p></details>
+    <details><summary>My photos don't show up on the camera</summary><p>Check that the new DSCF files are in the same folder as your camera's own photos, usually DCIM/101_FUJI. They keep the date they were taken, so they may not be at the end. Still stuck? <a href="https://github.com/lukegeel101/evodrop/issues">Open an issue</a>.</p></details>
+  </section>
+</main>
+
+<footer>Free and open source under the MIT license. Not affiliated with Fujifilm. Instax and Mini Evo are trademarks of FUJIFILM Corporation.</footer>
+
+<input id="reference-input" type="file" accept=".jpg,.jpeg,image/jpeg" hidden>
+<input id="photo-input" type="file" accept="image/*,.heic,.heif" multiple hidden>
+<template id="print">
+  <li class="print">
+    <div class="paper"><canvas tabindex="0"></canvas></div>
+    <div class="tools">
+      <button type="button" class="turn">Turn</button>
+      <button type="button" class="fit" aria-pressed="false">Show all</button>
+      <button type="button" class="remove">Remove</button>
+    </div>
+  </li>
+</template>
+<noscript>EvoDrop needs JavaScript to convert photos in your browser.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

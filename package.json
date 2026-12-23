@@ -1,0 +1,9 @@
+{
+  "name": "evodrop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Print any photo on your Instax Mini Evo",
+  "license": "MIT",
+  "type": "module",
+  "scripts": { "start": "python3 -m http.server 8080", "test": "node --test" }
+}
