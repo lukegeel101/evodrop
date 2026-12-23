@@ -32,7 +32,8 @@
     <div class="screen" id="screen">
       <div class="step" id="step-camera">
         <h2>1. Connect your camera</h2>
-        <p id="camera-help">Put the camera's SD card in this computer, then open the card.</p>
+        <p id="camera-help">Put the camera's SD card in this computer, then open it here, or drag its icon onto this page.</p>
+        <p class="where" id="where">In the window that opens, pick the card itself. On a Mac it's in the <strong>left sidebar under Locations</strong>, often called <strong>Untitled</strong>. On Windows it's under <strong>This PC</strong>.</p>
         <div class="buttons">
           <button class="primary" id="open-card" type="button">Open SD card</button>
           <button id="pick-reference" type="button">Choose a photo from the card</button>
@@ -73,6 +74,7 @@
   <section class="faq">
     <h2>Good to know</h2>
     <details><summary>Which cameras does it work with?</summary><p>It's tested on the original Instax Mini Evo (model FI019, firmware 1.09). Other Instax hybrid cameras may work, but nobody has confirmed it yet. If you try one, please <a href="https://github.com/lukegeel101/evodrop/issues">tell us how it went</a>.</p></details>
+    <details><summary>I can't find my SD card</summary><p>The card isn't inside your Desktop or Documents folder, even if its icon is on your desktop. After you click Open SD card, look in the left sidebar: under Locations on a Mac, or This PC on Windows. Click the card's name, then Select. You can also drag the card's icon from your desktop onto this page. If it isn't listed anywhere, unplug the card and plug it back in.</p></details>
     <details><summary>Does it change the photos already on my card?</summary><p>No. EvoDrop only adds new files, and it stops if a file with the same name already exists.</p></details>
     <details><summary>Why does it need a photo from my camera?</summary><p>Each camera writes its own details into its photos. EvoDrop reads one so it can write yours in the same format. Everything happens in your browser.</p></details>
     <details><summary>Why not just use the Instax app?</summary><p>The app is a good choice if it works for you. Fujifilm lists app prints at 800 x 600 dots, and prints from the camera at up to 1600 x 600.</p></details>

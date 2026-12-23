@@ -11,7 +11,7 @@ const plural = (n) => `${n} photo${n === 1 ? '' : 's'}`;
 /* ---------- 1. Camera ---------- */
 
 if (!canOpenCard) {
-  $('open-card').hidden = true;
+  $('open-card').hidden = $('where').hidden = true;
   $('pick-reference').classList.add('primary');
   $('camera-help').textContent = 'Choose the newest photo your camera took, from the DCIM folder on its SD card.';
   $('reference-hint').textContent = 'EvoDrop copies its format, so your camera recognizes the result. In Chrome or Edge on a computer, you can open the SD card directly instead.';
@@ -35,9 +35,13 @@ async function findPhotoFolder(root) {
 async function openCard() {
   let root;
   try { root = await showDirectoryPicker({ id: 'sd-card', mode: 'readwrite' }); } catch (e) {
-    if (e.name === 'AbortError') return;
+    if (e.name === 'AbortError') return say('No card selected. Look for it in the left sidebar of that window.');
     throw e;
   }
+  await useCard(root);
+}
+
+async function useCard(root) {
   say('Reading the card...');
   const folder = await findPhotoFolder(root);
   if (!folder) throw new Error('No camera photos found there. Open the SD card itself, and make sure your camera has taken at least one photo on it.');
@@ -206,6 +210,11 @@ async function writeNew(dir, name, data) {
 
 async function save() {
   const { camera, folder, photos } = state, total = photos.length;
+  // A card that was dragged in starts read-only, so ask before writing to it.
+  const write = { mode: 'readwrite' };
+  if (folder && await folder.queryPermission(write) !== 'granted' && await folder.requestPermission(write) !== 'granted') {
+    throw new Error('Your browser needs permission to save to the card. Click Save again and allow it.');
+  }
   let number = state.last + 1;
   if (folder) number = Math.max(number, (await findPhotoFolder(folder))?.last + 1 || 0);
   else {
@@ -281,5 +290,11 @@ addEventListener('dragleave', (e) => { if (!e.relatedTarget) $('screen').classLi
 addEventListener('drop', (e) => {
   e.preventDefault(); $('screen').classList.remove('over');
   const files = [...e.dataTransfer.files];
-  if (state.camera) addPhotos(files); else useReference(files[0]);
+  if (state.camera) return addPhotos(files);
+  const handle = canOpenCard && e.dataTransfer.items[0]?.getAsFileSystemHandle?.(); // must be called before any await
+  connecting(async () => {
+    const dropped = await handle;
+    if (dropped?.kind === 'directory') return useCard(dropped);
+    if (files[0]) connect(readCamera(await bytesOf(files[0])), photoNumber(files[0].name));
+  });
 });

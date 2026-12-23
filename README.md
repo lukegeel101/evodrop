@@ -16,7 +16,8 @@ EvoDrop converts your photos so the camera shows them and prints them like its o
 ## How to use it
 
 1. Put the camera's SD card in your computer and open **[EvoDrop](https://lukegeel101.github.io/evodrop/)**.
-2. Click **Open SD card** and pick the card.
+2. Click **Open SD card** and pick the card, or drag its icon onto the page.
+   On a Mac the card is in the left sidebar under **Locations**, often called **Untitled**. On Windows it's under **This PC**.
 3. Drop in your photos, adjust the crop if you like, and click **Save**.
 4. Eject the card, put it back in the camera, and print from playback.
 
