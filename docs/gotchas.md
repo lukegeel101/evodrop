@@ -16,3 +16,9 @@ Finder can add `._DSCF1234.JPG` files next to photos it copies to the card.
 They are not photos.
 EvoDrop ignores them when it looks for the highest photo number.
 To remove them, run `dot_clean -m` on the card's `DCIM` folder.
+
+## The SD card seems to be missing from the picker
+
+The browser opens its folder picker in Documents or the last folder used, and a web page can't point it at an SD card.
+On a Mac the card's icon shows on the desktop, but the card is not inside the Desktop folder, so people looked there and didn't find it.
+The page now says to look in the sidebar under Locations, and accepts the card's icon dragged onto it.

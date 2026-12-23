@@ -37,6 +37,7 @@ button.link { min-height: 0; border: 0; padding: 4px; text-decoration: underline
 .screen.over { border-color: var(--accent); background: #1b1a12; }
 .step { display: grid; gap: 14px; justify-items: center; max-width: 34em; }
 .step p { color: #b8c4ca; }
+.step .where { color: var(--glow); }
 .step .hint { font-size: .92rem; }
 .connected { font-size: .95rem; }
 .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
