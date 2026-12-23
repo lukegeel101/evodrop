@@ -28,3 +28,18 @@ The page now says to look in the sidebar under Locations, and accepts the card's
 Step 1 opens a folder picker, which grays out every file.
 People expected to choose their photos there.
 The page now says to choose the card first and add photos in the next step.
+
+## GitHub does not play videos stored in the repository
+
+A README shows a link, not a player, for an MP4 file in the repository.
+The README uses `docs/demo.gif`, which plays by itself and links to `docs/demo.mp4` on the site.
+
+## The live site lags behind a merge
+
+GitHub Pages takes about 30 to 40 seconds to rebuild, and testing the site during that time failed once.
+Compare the live `index.html` with `main` before testing it.
+
+## GitHub can put a private email address in commits
+
+Repositories created with a starter README, and pull requests merged on the website, use the account's own commit email.
+Merge with `gh pr merge --squash --author-email <no-reply address>` and check with `git log --format='%ae %ce'`.
