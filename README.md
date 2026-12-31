@@ -13,7 +13,7 @@ EvoDrop converts your photos so the camera shows them and prints them like its o
 - **Nothing to install.** It's a web page.
 - **Private.** Photos are converted in your browser and never uploaded.
 - **Safe for your card.** It only adds new files and never replaces one.
-- **Works with your photos.** JPEG, HEIC, PNG and WebP, with cropping built in.
+- **Works with your photos.** JPEG, HEIC, PNG, WebP and TIFF, with cropping built in.
 
 ## How to use it
 

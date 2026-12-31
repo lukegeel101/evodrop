@@ -1,4 +1,5 @@
 import { buildSidecar, formatDate, photoDate, photoName, photoNumber, readCamera } from './camera.js';
+import { CannotOpen, photoKind } from './kind.js';
 import { zip } from './zip.js';
 
 const $ = (id) => document.getElementById(id);
@@ -70,14 +71,35 @@ function connect(camera, last, dir) {
 
 /* ---------- 2. Photos ---------- */
 
+/** Try the browser first. If it can't open the photo, go by what the file contains, because its name can be wrong. */
 async function decode(file) {
-  try { return { bitmap: await createImageBitmap(file), source: file }; } catch (error) {
-    if (!/hei[cf]$/i.test(file.name) && !/hei[cf]/.test(file.type)) throw error;
+  try { return { bitmap: await createImageBitmap(file), source: file }; } catch { /* convert it below */ }
+  const bytes = await bytesOf(file), kind = photoKind(bytes, file.name);
+  let source;
+  if (kind === 'heic') {
     say('Opening HEIC photos. The first one takes a few seconds.');
     const { heicTo } = await import('../vendor/heic-to.min.js');
-    const source = await heicTo({ blob: file, type: 'image/jpeg', quality: 0.95 });
-    return { bitmap: await createImageBitmap(source), source };
+    source = await heicTo({ blob: file, type: 'image/jpeg', quality: 0.95 });
+  } else {
+    const { decodeTiff } = await import('./tiff.js');
+    source = await tiffToJpeg(await decodeTiff(bytes));
   }
+  return { bitmap: await createImageBitmap(source), source };
+}
+
+async function tiffToJpeg({ data, width: w, height: h, orientation, colorSpace }) {
+  const image = await createImageBitmap(new ImageData(data, w, h, { colorSpace }));
+  const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+  [canvas.width, canvas.height] = orientation > 4 ? [h, w] : [w, h];
+  ctx.setTransform(...[
+    [1, 0, 0, 1, 0, 0], [-1, 0, 0, 1, w, 0], [-1, 0, 0, -1, w, h], [1, 0, 0, -1, 0, h],
+    [0, 1, 1, 0, 0, 0], [0, 1, -1, 0, h, 0], [0, -1, -1, 0, h, w], [0, -1, 1, 0, 0, w],
+  ][orientation - 1]);
+  ctx.drawImage(image, 0, 0);
+  image.close();
+  const jpeg = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.95));
+  if (!jpeg) throw new CannotOpen('too large for this browser');
+  return jpeg;
 }
 
 async function addPhotos(files) {
@@ -96,11 +118,11 @@ async function addPhotos(files) {
         const photo = { name: file.name, source, preview, date, wide: width > height, fit: false, x: 0.5, y: 0.5 };
         state.photos.push(photo);
         addPrint(photo);
-      } catch (e) { console.error(e); failed.push(file.name); }
+      } catch (e) { console.error(e); failed.push(`${file.name} (${e instanceof CannotOpen ? e.message : 'damaged, or not a photo'})`); }
     }
   });
   refresh();
-  say(failed.length ? `Could not open ${failed.join(', ')}` : `${plural(state.photos.length)} ready`);
+  say(failed.length ? `Could not open ${failed.join(', ')}. EvoDrop opens JPEG, HEIC, PNG, WebP and TIFF photos.` : `${plural(state.photos.length)} ready`);
 }
 
 /** Draw a photo into a w x h frame, either filling it (cropped around x, y) or showing all of it. */

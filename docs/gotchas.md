@@ -28,3 +28,10 @@ The page now says to look in the sidebar under Locations, and accepts the card's
 Step 1 opens a folder picker, which grays out every file.
 People expected to choose their photos there.
 The page now says to choose the card first and add photos in the next step.
+
+## A photo named .jpeg would not open
+
+The page said "Could not open" for a photo edited in Facetune and copied out of Photos on a Mac.
+The file was named `.jpeg` but was really a TIFF, and Chrome can't open TIFF.
+EvoDrop now goes by what a file contains instead of its name, opens TIFFs itself, and says why when it can't open something.
+To check a file on a Mac, run `file photo.jpeg`.
