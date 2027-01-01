@@ -35,3 +35,14 @@ The page said "Could not open" for a photo edited in Facetune and copied out of 
 The file was named `.jpeg` but was really a TIFF, and Chrome can't open TIFF.
 EvoDrop now goes by what a file contains instead of its name, opens TIFFs itself, and says why when it can't open something.
 To check a file on a Mac, run `file photo.jpeg`.
+
+## Big-endian TIFFs need whole offsets
+
+When a TIFF tag holds more than four bytes, the tag stores a 32-bit offset to its values, whatever size those values are.
+Reading that offset as a 16-bit number worked for little-endian files and broke big-endian ones, such as the photo that would not open.
+`js/tiff.js` always reads it as 32 bits, and `test/photos/16-bit-big-endian.tif` covers it.
+
+## Headless Chrome can stop before a photo opens
+
+`--virtual-time-budget` skips ahead while a photo is still decoding, so a working photo looks like a failure.
+Run browser tests in real time and wait for the message on the page.
