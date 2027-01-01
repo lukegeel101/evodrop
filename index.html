@@ -45,7 +45,7 @@
       <div class="step" id="step-photos" hidden>
         <p class="connected"><span id="camera-name"></span> <button class="link" id="change-camera" type="button">Change</button></p>
         <h2>2. Drop your photos here</h2>
-        <p>JPEG, HEIC, PNG or WebP, as many as you like.</p>
+        <p>JPEG, HEIC, PNG, WebP or TIFF, as many as you like.</p>
         <button class="primary" id="pick-photos" type="button">Choose photos</button>
       </div>
     </div>
@@ -86,7 +86,7 @@
 <footer>Free and open source under the MIT license. Not affiliated with Fujifilm. Instax and Mini Evo are trademarks of FUJIFILM Corporation.</footer>
 
 <input id="reference-input" type="file" accept=".jpg,.jpeg,image/jpeg" hidden>
-<input id="photo-input" type="file" accept="image/*,.heic,.heif" multiple hidden>
+<input id="photo-input" type="file" accept="image/*,.heic,.heif,.tif,.tiff" multiple hidden>
 <template id="print">
   <li class="print">
     <div class="paper"><canvas tabindex="0"></canvas></div>

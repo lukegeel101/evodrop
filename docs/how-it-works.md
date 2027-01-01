@@ -20,6 +20,8 @@ We don't know which of these details the camera checks, so EvoDrop matches all o
 
 - `js/camera.js` reads the camera's photo and assembles new ones.
 - `js/jpeg.js` is the JPEG encoder.
+- `js/kind.js` works out what a file is from its contents.
+- `js/tiff.js` opens TIFF photos, which most browsers can't.
 - `js/worker.js` runs the conversion off the main thread.
 - `js/zip.js` writes the download for browsers that can't open the card.
 - `js/app.js` is the page.

@@ -3,6 +3,7 @@ import { segment, concat } from './jpeg.js';
 
 const ascii = (bytes, at, n) => String.fromCharCode(...bytes.subarray(at, at + n)).replace(/\0[^]*$/, '').trim();
 const isJpeg = (b) => b[0] === 0xff && b[1] === 0xd8;
+const isTiff = (b) => /^(II\*\0|MM\0\*)$/.test(String.fromCharCode(...b.subarray(0, 4)));
 
 export function readSegments(bytes) {
   if (!isJpeg(bytes)) throw new Error('That file is not a JPEG');
@@ -19,7 +20,7 @@ export function readSegments(bytes) {
 const isExif = (s) => s.marker === 0xe1 && ascii(s.data, 0, 4) === 'Exif';
 
 /** Walk IFD0, EXIF and IFD1. Returns { 'ifd0:112': {type, count, at, value}, ... } */
-function readTags(tiff) {
+export function readTags(tiff) {
   const view = new DataView(tiff.buffer, tiff.byteOffset, tiff.byteLength);
   const le = tiff[0] === 0x49, tags = {};
   const walk = (at, name) => {
@@ -41,11 +42,12 @@ function readTags(tiff) {
 const text = (tiff, tag) => (tag && tag.type === 2 && tag.count > 4 ? ascii(tiff, tag.value, tag.count) : '');
 const DATE = /^\d{4}:\d\d:\d\d \d\d:\d\d:\d\d$/;
 
-/** Date a photo was taken as "YYYY:MM:DD HH:MM:SS", or '' (JPEG, and HEIC with a plain Exif block). */
+/** Date a photo was taken as "YYYY:MM:DD HH:MM:SS", or '' (JPEG, TIFF, and HEIC with a plain Exif block). */
 export function photoDate(bytes) {
   try {
     let tiff;
     if (isJpeg(bytes)) tiff = readSegments(bytes).find(isExif)?.data.subarray(6);
+    else if (isTiff(bytes)) tiff = bytes;
     else {
       for (let i = 0; i < bytes.length - 10 && !tiff; i++) {
         if (bytes[i] === 0x45 && bytes[i + 1] === 0x78 && bytes[i + 2] === 0x69 && bytes[i + 3] === 0x66 &&
